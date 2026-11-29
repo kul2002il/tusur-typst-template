@@ -1,5 +1,3 @@
-// examples/title.typ
-
 #import "../template/main.typ" as template
 
 #show: template.main-settings
@@ -9,19 +7,15 @@
 
 #template.facility-KUDR
 
-#v(2cm)
+#v(4cm)
 
 #template.titleCenter[
-*ФУНКЦИОНАЛЬНЫЙ ГЕНЕРАТОР СИГНАЛОВ*
+*ИСПОЛЬЗОВАНИЕ TYPST ДЛЯ РАБОТ ТУСУР*
 
-Курсовая работа
-
-по дисциплине
-
-«Схемотехника электронных средств»
+Методичка по жизни
 ]
 
-#v(2cm)
+#v(6cm)
 
 #template.tileListExecutors[
 Студент гр. 234-2
@@ -29,17 +23,6 @@
 #template.signature И.В Кулманаков
 
 #template.date([2026])
-
-Руководитель
-
-доктор техн. наук,
-
-профессор каф. КУДР
-
-#template.signature А.В. Филатов
-
-#template.date([2026])
 ]
-
 
 #pagebreak()
