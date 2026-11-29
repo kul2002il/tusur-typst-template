@@ -1,0 +1,8 @@
+#include "title.typ"
+#include "list-of-content.typ"
+#include "introduction.typ"
+#include "list.typ"
+#include "equation.typ"
+#include "images.typ"
+#include "conclusion.typ"
+#include "endnotes.typ"
