@@ -2,6 +2,11 @@
   show figure.caption: set text(font: ("Times New Roman", "Liberation Serif"), size: 14pt)
   show figure.caption: set par(leading: 1em)
 
+  show heading.where(level: 1): it => {
+    counter(figure.where(kind: image)).update(0)
+    it
+  }
+
   set figure(
     supplement: "Рисунок",
     numbering: (..numbers) => {
