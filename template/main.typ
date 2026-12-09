@@ -6,6 +6,7 @@
 #import "page.typ": *
 #import "tables.typ": *
 #import "title.typ": *
+#import "utilities.typ": *
 
 #let main-settings = body => {
   show: page-settings
@@ -13,6 +14,7 @@
   show: images-settings
   show: tables-settings
   show: equation-settings
+  show: utilities-settings
 
   body
 }
