@@ -26,6 +26,7 @@
   set par(
     justify: true,
     leading: 1.5em,
+    spacing: 1.5em,
     first-line-indent: (amount: 1.25cm, all: true),
   )
 
