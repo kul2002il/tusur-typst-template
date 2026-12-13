@@ -55,3 +55,29 @@
 
   body
 }
+
+#let cropped-image(
+  path,
+  top: 0%,
+  bottom: 0%,
+  left: 0%,
+  right: 0%,
+  box-width: auto,
+  box-height: auto,
+) = context {
+  let img = image(path)
+  let dims = measure(img)
+
+  box(
+    clip: true,
+    width: box-width,
+    height: box-height,
+    inset: (
+      top: -top * dims.height,
+      bottom: -bottom * dims.height,
+      left: -left * dims.width,
+      right: -right * dims.width,
+    ),
+    img,
+  )
+}
