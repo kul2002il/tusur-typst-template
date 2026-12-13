@@ -11,39 +11,50 @@
 == Блочные
 
 Для формулы отдельным блоком должны быть пробелы между \$ и формулой: `$ E=m c^2 $`. Пример кода формулы:
+
 ```
 В результате получится формула @id_формулы.
 $ E=m c^2 $ <id_формулы>
 ```
+
+*Результат выполнения кода:*
+
 В результате получится формула @id_на_формулу.
 $ E=m c^2 $ <id_на_формулу>
 
-#v(2cm)
 
-Вот какое поведение хочу:
+== Автоматические вычисления
 
-#let egu(scope, result-key, expr-str) = {
-  let result-value = eval(expr-str.replace("Name", ""), mode: "code", scope: scope)
-  let new-scope = scope
-  new-scope.insert(result-key, result-value)
+Был написан модуль для работы с автоматическими вычислениями. Он поддерживает лишь некоторые самые базовые операции, работа предоставляется "как есть". Если требуются более сложные вычисления, то рекомендуется обратиться к CalcPad [#template.endnote("calcpad")[Calcpad - Home Page, URL:https://calcpad.eu/ (дата обращения: 13.12.2026).]] Работать с ним следующим образом:
 
-  let result-name = new-scope.at(result-key + "Name")
-  let equation-str = expr-str.replace("calc.", "")
-  let calculation-str = expr-str.replace("calc.", "").replace("Name", "")
+```
+Дана какая-то штука: #template.setVar("f0", "f_'0, sdf'", 1). // Объявление переменной. В имени можно использовать одинарные кавычки вместо двойных.
 
-  let formula = eval(
-    str(result-name) + " = " + equation-str + " = " + calculation-str + " = " + str(result-value),
-    mode: "math",
-    scope: new-scope
-  )
+Мы получили другую штуку.
+#template.calcVar("f1", "f_'1'", "f0Var + 1") // Вычисление формулы сразу в документ
 
-  formula
-}
 
-#let equ-scope = (
-  up: 12,
-  upName: "U_\"пиковое\"",
-  uResultName: "U_\"действующее\"",
-)
+#template.calcVar("f2", "f_'2'", "f1Var / 2", print: false) // Можно выключить отображение
 
-#egu(equ-scope, "uResult", "upName / calc.sqrt(2)")
+Формула для вычисления какой-то ещё штуки:
+$ #template.printVar("f2", print-calculation: false, print-value: false) $ <формула_штуки>
+
+По формуле @формула_штуки была вычислена какая-то штука:
+$ #template.printVar("f2", print-expression: false) $
+```
+
+*Результат выполнения кода:*
+
+Дана какая-то штука: #template.setVar("f0", "f_'0, sdf'", 1). // Объявление переменной. В имени можно использовать одинарные кавычки вместо двойных.
+
+Мы получили другую штуку.
+#template.calcVar("f1", "f_'1'", "f0Var + 1") // Вычисление формулы сразу в документ
+
+
+#template.calcVar("f2", "f_'2'", "f1Var / 2", print: false) // Можно выключить отображение
+
+Формула для вычисления какой-то ещё штуки:
+$ #template.printVar("f2", print-calculation: false, print-value: false) $ <формула_штуки>
+
+По формуле @формула_штуки была вычислена какая-то штука:
+$ #template.printVar("f2", print-expression: false) $

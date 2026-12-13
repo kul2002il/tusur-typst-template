@@ -8,3 +8,102 @@
 
   body
 }
+
+
+#let variableStorage = state("variableStorage", (:))
+
+#let printVar(
+  key,
+  print-name: true,
+  print-expression: true,
+  print-calculation: true,
+  print-value: true,
+) = context {
+  let scope = variableStorage.get()
+  let expression = scope
+    .at(key, default: (:))
+    .at("expression", default: "")
+    .replace("calc.", "")
+
+  let out = ()
+
+  if print-name {
+    out.push(scope.at(key).name)
+  }
+
+  if print-expression and expression.len() > 0 {
+    let expression-str = expression
+    let keys = scope.keys().sorted(key: k => -k.len())
+
+    for key in keys {
+      expression-str = expression-str
+        .replace(
+          key + "Var",
+          scope.at(key).name
+        )
+    }
+
+    out.push(expression-str)
+  }
+
+  if print-calculation and expression.len() > 0 {
+    out.push(
+      expression.replace("Var", ".value")
+    )
+  }
+
+  if print-value {
+    out.push(str(scope.at(key).value))
+  }
+
+  eval(
+    out.join(" = "),
+    mode: "math",
+    scope: scope
+  )
+}
+
+#let setVar(key, name, value, print: true) = {
+  name = name.replace("'", "\"")
+
+  variableStorage.update(old => {
+    old.insert(key, (
+      name: name,
+      value: value,
+    ))
+    old
+  })
+
+  if print {
+    printVar(key)
+  }
+}
+
+#let calcVar(key, name, expression, print: true) = {
+
+  let name = name.replace("'", "\"")
+
+  variableStorage.update(old => {
+
+    let value = eval(
+      expression.replace("Var", ".value"),
+      mode: "code",
+      scope: old
+    )
+
+    value = calc.round(
+      value,
+      digits: calc.max(int(-calc.log(calc.abs(value))+4), 0)
+    )
+
+    old + ((key): (
+      name: name,
+      value: value,
+      expression: expression,
+    ))
+  })
+
+  if print {
+    printVar(key)
+  }
+}
